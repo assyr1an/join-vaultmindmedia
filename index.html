@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>London, explained: one email a week</title>
+<meta name="description" content="London in plain English. The week's tech, money and culture stories, one London number, and the events worth going to. One email a week.">
+<!-- Hidden from search until Anas's go (same as Kit's page). Remove this line at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="London, explained">
+<meta property="og:description" content="One email a week: the week's tech, money and culture stories, one London number, and the events worth going to.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f5f2ec">
+<style>
+  :root {
+    --bg: #f5f2ec; --ink: #141414; --soft: #5c5a55; --line: #d9d4ca; --card: #fffdf9;
+    --accent: #0f5c46; --accent-ink: #ffffff; --bad: #a32020;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  main { width: 100%; max-width: 460px; margin: 0 auto; padding: 20px 20px 28px; flex: 1; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; justify-content: space-between; height: 40px; margin-bottom: 8px; }
+  .brand { font-family: var(--serif); font-size: 17px; letter-spacing: .01em; }
+  .brand b { font-weight: 700; }
+  .back { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 15px; color: var(--soft); cursor: pointer; visibility: hidden; }
+  .back.on { visibility: visible; }
+  .bar { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 28px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+  .step { display: none; animation: in .25s ease; }
+  .step.on { display: block; }
+  @keyframes in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .step { animation: none; } .bar i { transition: none; } }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: 31px; line-height: 1.12; margin: 0 0 12px; letter-spacing: -.01em; }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1.18; margin: 0 0 8px; }
+  .lede { font-size: 16.5px; line-height: 1.5; color: var(--soft); margin: 0 0 26px; }
+  .q { font-size: 15px; color: var(--soft); margin: 0 0 12px; }
+  .choice { display: block; width: 100%; text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+            padding: 17px 18px; margin: 0 0 12px; font: inherit; font-size: 17px; font-weight: 600; color: var(--ink); cursor: pointer;
+            min-height: 60px; transition: border-color .15s, background .15s; }
+  .choice small { display: block; font-weight: 400; font-size: 14px; color: var(--soft); margin-top: 3px; }
+  .choice:hover, .choice:focus-visible { border-color: var(--ink); outline: none; }
+  .choice.picked { border-color: var(--accent); background: #eef5f1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .chip { background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 16px; font: inherit; font-size: 15.5px;
+          font-weight: 600; color: var(--ink); cursor: pointer; min-height: 48px; }
+  .chip:hover, .chip:focus-visible { border-color: var(--ink); outline: none; }
+  .chip.picked { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+  label span { font-weight: 400; color: var(--soft); }
+  input[type=text], input[type=email], input[type=url] {
+    display: block; width: 100%; font: inherit; font-size: 17px; padding: 14px 15px; margin: 0 0 16px; border: 1.5px solid var(--line);
+    border-radius: 12px; background: var(--card); color: var(--ink); min-height: 52px; }
+  input:focus { outline: none; border-color: var(--ink); }
+  .go { display: block; width: 100%; border: 0; border-radius: 14px; padding: 17px; font: inherit; font-size: 17px; font-weight: 700;
+        background: var(--accent); color: var(--accent-ink); cursor: pointer; min-height: 58px; margin-top: 6px; }
+  .go:disabled { opacity: .55; cursor: default; }
+  .err { color: var(--bad); font-size: 14.5px; margin: -6px 0 14px; min-height: 0; }
+  .fine { font-size: 13px; line-height: 1.5; color: var(--soft); margin: 16px 0 0; }
+  .fine a { color: inherit; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .done-mark { width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center;
+               justify-content: center; font-size: 28px; margin: 8px 0 22px; }
+  footer { max-width: 460px; margin: 0 auto; padding: 0 20px 22px; font-size: 12px; line-height: 1.5; color: var(--soft); }
+  footer a { color: inherit; }
+  .grecaptcha-badge { visibility: hidden !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <button class="back" id="back" type="button" aria-label="Back">&larr; Back</button>
+    <div class="brand"><b>London</b>, explained</div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+  <!-- 1. Who are you? -->
+  <section class="step on" id="s-who" aria-labelledby="h-who">
+    <h1 id="h-who">London, explained in plain English. One email a week.</h1>
+    <p class="lede">The week's tech, money and culture stories, one London number, and the events worth going to.</p>
+    <p class="q">Which are you?</p>
+    <button class="choice" type="button" data-role="reader">I want the weekly email<small>Free. One email a week.</small></button>
+    <button class="choice" type="button" data-role="founder">I'm building a company<small>The weekly email, plus founder-only invites.</small></button>
+  </section>
+
+  <!-- 2. Founders: what are you building? -->
+  <section class="step" id="s-build" aria-labelledby="h-build">
+    <h2 id="h-build">What are you building?</h2>
+    <p class="q">Pick the closest one.</p>
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-tag="26761272">AI</button>
+      <button class="chip" type="button" data-tag="26761274">Infrastructure and developer tools</button>
+      <button class="chip" type="button" data-tag="26761275">Fintech</button>
+      <button class="chip" type="button" data-tag="26761276">Health and bio</button>
+      <button class="chip" type="button" data-tag="26761277">Climate and energy</button>
+      <button class="chip" type="button" data-tag="26761278">Consumer apps</button>
+      <button class="chip" type="button" data-tag="26761279">Software for businesses</button>
+      <button class="chip" type="button" data-tag="26761280">Hardware and robotics</button>
+      <button class="chip" type="button" data-tag="26761281">Property tech</button>
+      <button class="chip" type="button" data-tag="26761282">Media and creator tools</button>
+      <button class="chip" type="button" data-tag="26761283" data-other="1">Something else</button>
+    </div>
+    <div id="other-box" hidden>
+      <label for="other">What is it?</label>
+      <input type="text" id="other" maxlength="120" autocomplete="off" placeholder="In a few words">
+      <p class="err" id="other-err" role="alert"></p>
+      <button class="go" type="button" id="other-next">Next</button>
+    </div>
+  </section>
+
+  <!-- 3. Founders: the company -->
+  <section class="step" id="s-company" aria-labelledby="h-company">
+    <h2 id="h-company">Your company</h2>
+    <p class="q">So the invites fit what you're doing.</p>
+    <label for="company">Company name</label>
+    <input type="text" id="company" maxlength="120" autocomplete="organization">
+    <label for="link">Website or LinkedIn <span>(optional)</span></label>
+    <input type="url" id="link" maxlength="200" inputmode="url" autocomplete="url" placeholder="example.com">
+    <p class="err" id="company-err" role="alert"></p>
+    <button class="go" type="button" id="company-next">Next</button>
+  </section>
+
+  <!-- 4. Email + first name -->
+  <section class="step" id="s-email" aria-labelledby="h-email">
+    <h2 id="h-email">Where should it go?</h2>
+    <p class="q">You'll get one email to confirm, then one a week.</p>
+    <form id="form" novalidate>
+      <label for="first">First name</label>
+      <input type="text" id="first" maxlength="60" autocomplete="given-name" autocapitalize="words">
+      <label for="email">Email</label>
+      <input type="email" id="email" maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+      <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="email-err" role="alert"></p>
+      <button class="go" type="submit" id="send">Send me the weekly email</button>
+    </form>
+    <p class="fine">Free. Unsubscribe any time from any email. Your details are kept by Kit, the service that sends the email, and never sold.
+      <a href="privacy.html">How your details are used</a>.</p>
+    <p class="fine">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and
+      <a href="https://policies.google.com/terms" rel="noopener">Terms of Service</a> apply.</p>
+  </section>
+
+  <!-- 5. Done -->
+  <section class="step" id="s-done" aria-labelledby="h-done">
+    <div class="done-mark" aria-hidden="true">&#10003;</div>
+    <h2 id="h-done">Nearly there.</h2>
+    <p class="lede">Check your email and tap <b>Confirm</b>. If it isn't in your inbox, look in Promotions or Spam.</p>
+    <p class="q" id="check-box" hidden>Kit needs one quick check that you're a person: <a id="check-link" href="#" target="_blank" rel="noopener">tap here to finish</a>.</p>
+  </section>
+</main>
+<footer>From Anas (<a href="https://www.instagram.com/assyr1an/" rel="noopener">@assyr1an</a>) &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:hello@vaultmindmedia.com">hello@vaultmindmedia.com</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  // Kit's own form endpoint (landing page "London, explained: sign-up (DM link)", form 10274320). Kit keeps the list, the tags,
+  // the double opt-in email and the sending from london@news.vaultmindmedia.com. No API key in this page: this is the same
+  // public endpoint, with the same fields and reCAPTCHA token, that Kit's own embed script (ck.5.js) posts.
+  var ACTION = "https://app.kit.com/forms/10274320/subscriptions";
+  var RECAPTCHA_KEY = "6LdkIV0UAAAAABtNVAAP99TC6f_18LiETnPK6ziX"; // Kit's public reCAPTCHA v3 key, read from ck.5.js
+  var TAG = { reader: "26761269", founder: "26761270" };
+  var FLOW = { reader: ["s-who", "s-email", "s-done"], founder: ["s-who", "s-build", "s-company", "s-email", "s-done"] };
+
+  var state = { role: null, build: null, other: "", company: "", link: "" };
+  var history = ["s-who"];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function flow() { return FLOW[state.role || "founder"]; }
+  function show(id, push) {
+    document.querySelectorAll(".step").forEach(function (s) { s.classList.toggle("on", s.id === id); });
+    if (push !== false) history.push(id);
+    var f = flow(), i = f.indexOf(id);
+    $("bar").style.width = (id === "s-who" ? 6 : Math.round(100 * i / (f.length - 1))) + "%";
+    $("back").classList.toggle("on", id !== "s-who" && id !== "s-done");
+    var focus = document.querySelector("#" + id + " input[type=text], #" + id + " input[type=email]");
+    if (focus && focus.id !== "website" && window.matchMedia("(min-width: 700px)").matches) focus.focus();
+    window.scrollTo(0, 0);
+  }
+  $("back").addEventListener("click", function () {
+    if (history.length < 2) return;
+    history.pop();
+    show(history[history.length - 1], false);
+  });
+
+  // reCAPTCHA v3 loads after the first tap, so the first screen paints with no third-party script.
+  var recaptchaLoading = null;
+  function loadRecaptcha() {
+    if (recaptchaLoading) return recaptchaLoading;
+    recaptchaLoading = new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = "https://www.google.com/recaptcha/api.js?render=" + RECAPTCHA_KEY;
+      s.async = true;
+      s.onload = function () { window.grecaptcha.ready(resolve); };
+      s.onerror = function () { resolve(); };
+      document.head.appendChild(s);
+    });
+    return recaptchaLoading;
+  }
+  function recaptchaToken() {
+    // Kit's own script sends an empty token when reCAPTCHA fails; so do we, and Kit decides (it may ask for a check).
+    var timeout = new Promise(function (r) { setTimeout(function () { r(""); }, 6000); });
+    var get = loadRecaptcha().then(function () {
+      if (!window.grecaptcha || !window.grecaptcha.execute) return "";
+      return window.grecaptcha.execute(RECAPTCHA_KEY, { action: "formsubmit" }).catch(function () { return ""; });
+    });
+    return Promise.race([get, timeout]);
+  }
+
+  // 1. who
+  document.querySelectorAll("[data-role]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.role = b.getAttribute("data-role");
+      document.querySelectorAll("[data-role]").forEach(function (x) { x.classList.toggle("picked", x === b); });
+      loadRecaptcha();
+      show(state.role === "founder" ? "s-build" : "s-email");
+    });
+  });
+
+  // 2. what are you building
+  document.querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      state.build = c.getAttribute("data-tag");
+      document.querySelectorAll(".chip").forEach(function (x) { x.classList.toggle("picked", x === c); });
+      if (c.getAttribute("data-other")) {
+        $("other-box").hidden = false;
+        $("other").focus();
+      } else {
+        $("other-box").hidden = true;
+        state.other = "";
+        show("s-company");
+      }
+    });
+  });
+  $("other-next").addEventListener("click", function () {
+    var v = $("other").value.trim();
+    if (!v) { $("other-err").textContent = "Say what it is in a few words."; return; }
+    $("other-err").textContent = "";
+    state.other = v;
+    show("s-company");
+  });
+
+  // 3. company
+  $("company-next").addEventListener("click", function () {
+    var name = $("company").value.trim();
+    if (!name) { $("company-err").textContent = "Add the company's name (a working name is fine)."; return; }
+    $("company-err").textContent = "";
+    state.company = name;
+    state.link = $("link").value.trim();
+    show("s-email");
+  });
+
+  // 4. email -> Kit
+  function uid() {
+    try {
+      var k = "ck_visitor_id", v = localStorage.getItem(k);
+      if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); localStorage.setItem(k, v); }
+      return v;
+    } catch (e) { return ""; }
+  }
+  function fail(msg) {
+    $("email-err").textContent = msg;
+    $("send").disabled = false;
+    $("send").textContent = "Send me the weekly email";
+  }
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var first = $("first").value.trim(), email = $("email").value.trim();
+    if (!first) return fail("Add your first name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("That email doesn't look right.");
+    $("email-err").textContent = "";
+    $("send").disabled = true;
+    $("send").textContent = "Sending...";
+    if ($("website").value) { show("s-done"); return; } // a bot filled the hidden field: pretend, send nothing
+
+    recaptchaToken().then(function (token) {
+      var fd = new FormData();
+      fd.append("email_address", email);
+      fd.append("fields[first_name]", first);
+      fd.append("tags[]", TAG[state.role]);
+      if (state.role === "founder") {
+        fd.append("tags[]", state.build);
+        fd.append("fields[company_name]", state.company);
+        if (state.link) fd.append("fields[company_link]", state.link);
+        if (state.other) fd.append("fields[building_something_else]", state.other);
+      }
+      fd.append("token", token || "");
+      fd.append("referrer", document.referrer);
+      fd.append("host", location.href);
+      fd.append("search", location.search);
+      fd.append("user", uid());
+      fd.append("ckjs_version", "6");
+      return fetch(ACTION, { method: "POST", body: fd, headers: { "Accept": "application/json", "X-CKJS-Version": "6" } });
+    }).then(function (res) {
+      if (!res.ok) throw new Error("server " + res.status);
+      return res.json();
+    }).then(function (j) {
+      if (j.status === "success") { show("s-done"); return; }
+      if (j.status === "quarantined" && j.url) {
+        $("check-link").href = j.url;
+        $("check-box").hidden = false;
+        show("s-done");
+        return;
+      }
+      var m = j.errors && j.errors.messages && j.errors.messages.length ? j.errors.messages.join(" ") : "That didn't go through. Try again in a moment.";
+      fail(m);
+    }).catch(function () {
+      fail("That didn't go through. Check your connection and try again.");
+    });
+  });
+
+  show("s-who", false);
+})();
+</script>
+</body>
+</html>
